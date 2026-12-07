@@ -1,0 +1,39 @@
+[project]
+name = "clipforge"
+version = "0.3.0"
+description = "Turn long YouTube videos into vertical, captioned short-form clips. Whisper for word timestamps, an LLM to pick the moments, ffmpeg to cut and reframe."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Romil Shah" }]
+dependencies = [
+  "anthropic>=2.0",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "typer>=0.12",
+  "rich>=13",
+  "yt-dlp>=2025.1.1",
+  "faster-whisper>=1.0",
+  "opencv-python-headless>=4.10",
+  "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+[project.scripts]
+clipforge = "clipforge.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
