@@ -23,7 +23,11 @@ def make(
     no_captions: bool = typer.Option(False, help="Skip burned-in captions"),
     verbose: bool = typer.Option(False, "-v"),
 ) -> None:
-    logging.basicConfig(level=logging.DEBUG if verbose else logging.INFO, handlers=[RichHandler()], format="%(message)s")
+    logging.basicConfig(
+        level=logging.DEBUG if verbose else logging.INFO,
+        handlers=[RichHandler()],
+        format="%(message)s",
+    )
     s = Settings(num_clips=clips, min_clip_seconds=min_len, max_clip_seconds=max_len)
     outputs = run_pipeline(url, s, captions=not no_captions)
     table = Table("#", "file")

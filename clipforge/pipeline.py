@@ -41,7 +41,9 @@ def run_pipeline(
         compute_type=settings.whisper_compute_type,
         pause_split=settings.pause_split_seconds,
     )
-    candidates = build_candidates(transcript.sentences, settings.min_clip_seconds, settings.max_clip_seconds)
+    candidates = build_candidates(
+        transcript.sentences, settings.min_clip_seconds, settings.max_clip_seconds
+    )
     log.info("%d sentences -> %d candidates", len(transcript.sentences), len(candidates))
 
     clips = select_clips(

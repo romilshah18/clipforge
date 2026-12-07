@@ -8,7 +8,15 @@ log = logging.getLogger(__name__)
 
 
 def ffmpeg_cmd(
-    src: Path, out: Path, start: float, end: float, vf_crop: str, ass: Path | None, *, crf: int, preset: str
+    src: Path,
+    out: Path,
+    start: float,
+    end: float,
+    vf_crop: str,
+    ass: Path | None,
+    *,
+    crf: int,
+    preset: str,
 ) -> list[str]:
     vf = vf_crop
     if ass is not None:

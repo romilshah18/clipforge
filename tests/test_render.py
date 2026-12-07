@@ -18,6 +18,8 @@ def test_crop_filter_stays_in_frame():
 
 
 def test_ffmpeg_cmd_includes_subtitles_and_seek():
-    cmd = ffmpeg_cmd(Path("in.mp4"), Path("out.mp4"), 5, 35, "crop=1:1:0:0", Path("a.ass"), crf=20, preset="fast")
+    cmd = ffmpeg_cmd(
+        Path("in.mp4"), Path("out.mp4"), 5, 35, "crop=1:1:0:0", Path("a.ass"), crf=20, preset="fast"
+    )
     assert cmd[cmd.index("-ss") + 1] == "5.000"
     assert "subtitles='a.ass'" in cmd[cmd.index("-vf") + 1]

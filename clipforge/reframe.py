@@ -33,7 +33,9 @@ def ema(values: list[float], alpha: float) -> list[float]:
     return out
 
 
-def track_faces(video: Path, start: float, end: float, sample_fps: float, smoothing: float) -> CropTrack:
+def track_faces(
+    video: Path, start: float, end: float, sample_fps: float, smoothing: float
+) -> CropTrack:
     import cv2
 
     cap = cv2.VideoCapture(str(video))
@@ -50,7 +52,9 @@ def track_faces(video: Path, start: float, end: float, sample_fps: float, smooth
         if not ok:
             break
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-        faces = detector.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=6, minSize=(h // 10, h // 10))
+        faces = detector.detectMultiScale(
+            gray, scaleFactor=1.1, minNeighbors=6, minSize=(h // 10, h // 10)
+        )
         if len(faces):
             x, _, fw, _ = max(faces, key=lambda f: f[2] * f[3])
             last = (x + fw / 2) / w
@@ -68,7 +72,9 @@ def crop_filter(track: CropTrack, out_w: int, out_h: int) -> str:
     crop_w = int(round(crop_h * out_w / out_h)) // 2 * 2
     crop_w = min(crop_w, track.src_w)
     max_x = track.src_w - crop_w
-    xs = [float(np.clip(c * track.src_w - crop_w / 2, 0, max_x)) for c in track.centers] or [max_x / 2]
+    xs = [float(np.clip(c * track.src_w - crop_w / 2, 0, max_x)) for c in track.centers] or [
+        max_x / 2
+    ]
     ts = track.times or [0.0]
 
     expr = f"{xs[-1]:.1f}"

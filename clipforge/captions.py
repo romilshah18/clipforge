@@ -40,7 +40,15 @@ def chunk(words: list[Word], per_line: int) -> list[list[Word]]:
 
 
 def build_ass(
-    words: list[Word], clip_start: float, clip_end: float, *, w: int, h: int, font: str, size: int, per_line: int
+    words: list[Word],
+    clip_start: float,
+    clip_end: float,
+    *,
+    w: int,
+    h: int,
+    font: str,
+    size: int,
+    per_line: int,
 ) -> str:
     inside = [x for x in words if x.start >= clip_start and x.end <= clip_end]
     out = [HEADER.format(w=w, h=h, font=font, size=size, margin=int(h * 0.28))]
@@ -49,7 +57,9 @@ def build_ass(
             start = active.start - clip_start
             end = (line[k + 1].start if k + 1 < len(line) else active.end) - clip_start
             parts = [
-                r"{\c&H0000E5FF&\fscx108\fscy108}" + x.text.upper() + r"{\r}" if x is active else x.text.upper()
+                r"{\c&H0000E5FF&\fscx108\fscy108}" + x.text.upper() + r"{\r}"
+                if x is active
+                else x.text.upper()
                 for x in line
             ]
             out.append(f"Dialogue: 0,{ts(start)},{ts(end)},Cap,,0,0,0,,{' '.join(parts)}")

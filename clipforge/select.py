@@ -37,7 +37,12 @@ class Picks(BaseModel):
 
 
 def _prompt(candidates: list[Candidate], video_title: str, want: int) -> str:
-    lines = [f"Video: {video_title}", f"Return up to {want * 2} picks, best first.", "", "Candidates:"]
+    lines = [
+        f"Video: {video_title}",
+        f"Return up to {want * 2} picks, best first.",
+        "",
+        "Candidates:",
+    ]
     for c in candidates:
         lines.append(f"[{c.id}] ({c.duration:.0f}s) {c.text}")
     return "\n".join(lines)
@@ -58,7 +63,9 @@ def select_clips(
     # Map: score each batch independently so long videos fit any context budget.
     for i in range(0, len(candidates), batch_size):
         batch = candidates[i : i + batch_size]
-        result = llm.generate(system=SYSTEM, prompt=_prompt(batch, video_title, num_clips), schema=Picks)
+        result = llm.generate(
+            system=SYSTEM, prompt=_prompt(batch, video_title, num_clips), schema=Picks
+        )
         valid_ids = {c.id for c in batch}
         for p in result.picks:
             if p.candidate_id in valid_ids:

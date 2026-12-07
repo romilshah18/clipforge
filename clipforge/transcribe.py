@@ -45,12 +45,18 @@ def transcribe(
     for seg in segments:
         for w in seg.words or []:
             if w.word.strip():
-                words.append(Word(w.word.strip(), float(w.start), float(w.end), float(w.probability)))
+                words.append(
+                    Word(w.word.strip(), float(w.start), float(w.end), float(w.probability))
+                )
 
     log.info("transcribed %d words, language=%s", len(words), info.language)
     cache.write_text(
         json.dumps(
-            {"language": info.language, "duration": info.duration, "words": [asdict(w) for w in words]}
+            {
+                "language": info.language,
+                "duration": info.duration,
+                "words": [asdict(w) for w in words],
+            }
         )
     )
     return Transcript(info.language, info.duration, words, split_sentences(words, pause_split))

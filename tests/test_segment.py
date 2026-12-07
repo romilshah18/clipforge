@@ -8,7 +8,9 @@ def words_from(spec):
 
 
 def test_split_on_punctuation_and_pause():
-    ws = words_from([("Hello", 0, 0.4), ("world.", 0.5, 0.9), ("Next", 1.0, 1.3), ("bit", 3.0, 3.3)])
+    ws = words_from(
+        [("Hello", 0, 0.4), ("world.", 0.5, 0.9), ("Next", 1.0, 1.3), ("bit", 3.0, 3.3)]
+    )
     sents = split_sentences(ws, pause_split=0.8)
     assert [s.text for s in sents] == ["Hello world.", "Next", "bit"]
 
