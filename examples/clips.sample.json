@@ -1,0 +1,20 @@
+[
+  {
+    "rank": 1,
+    "start": 412.36,
+    "end": 455.02,
+    "title": "Why your RAG answers drift",
+    "hook": "Most RAG bugs are not retrieval bugs. They are chunking bugs.",
+    "reason": "Bold claim up front, a concrete example in the middle, a one-line fix at the end.",
+    "score": 91.0
+  },
+  {
+    "rank": 2,
+    "start": 1288.4,
+    "end": 1321.9,
+    "title": "The eval nobody runs",
+    "hook": "We shipped for six weeks without measuring a single answer.",
+    "reason": "Confession hook, tension, and a clear lesson; no references to earlier parts of the talk.",
+    "score": 86.0
+  }
+]
